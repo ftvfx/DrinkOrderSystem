@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { OrderForm } from './components/OrderForm';
-import { OrderList } from './components/OrderList';
 import type { Order } from './types';
 import { CupIcon } from './components/Icons';
 import { AdminLogin } from './components/AdminLogin';
@@ -47,14 +46,13 @@ const AppHeader: React.FC<{ currentView: View, onSetView: (view: View) => void }
 };
 
 const StudentView: React.FC<{
-  orders: Order[];
   onAddOrder: (order: Order) => void;
   isDeadlinePassed: boolean;
   timeLeft: string;
   deadline: string | null;
-}> = ({ orders, onAddOrder, isDeadlinePassed, timeLeft, deadline }) => (
-  <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 py-8 px-4 sm:px-6 lg:px-8">
-    <div className="lg:col-span-1 space-y-8">
+}> = ({ onAddOrder, isDeadlinePassed, timeLeft, deadline }) => (
+  <div className="max-w-2xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
+    <div className="space-y-8">
         {deadline && (
             <div className="bg-yellow-100 text-yellow-800 p-4 rounded-lg text-center">
                 <p className="font-semibold">
@@ -66,9 +64,6 @@ const StudentView: React.FC<{
             </div>
         )}
       <OrderForm onAddOrder={onAddOrder} isDeadlinePassed={isDeadlinePassed} />
-    </div>
-    <div className="lg:col-span-2">
-      <OrderList orders={orders} />
     </div>
   </div>
 );
@@ -102,6 +97,10 @@ const App: React.FC = () => {
 
   const handleAddOrder = useCallback((order: Order) => {
     setOrders(prevOrders => [...prevOrders, order]);
+  }, []);
+  
+  const handleDeleteOrder = useCallback((orderId: string) => {
+    setOrders(prevOrders => prevOrders.filter(order => order.id !== orderId));
   }, []);
 
   useEffect(() => {
@@ -152,10 +151,10 @@ const App: React.FC = () => {
 
   const renderCurrentView = () => {
     if (currentView === 'adminDashboard') {
-      return <AdminDashboard deadline={deadline} setDeadline={handleSetDeadline} timeLeft={timeLeft} />;
+      return <AdminDashboard orders={orders} deadline={deadline} setDeadline={handleSetDeadline} timeLeft={timeLeft} onDeleteOrder={handleDeleteOrder} />;
     }
     // For both 'student' and 'adminLogin', show the student view
-    return <StudentView orders={orders} onAddOrder={handleAddOrder} isDeadlinePassed={isDeadlinePassed} timeLeft={timeLeft} deadline={deadline} />;
+    return <StudentView onAddOrder={handleAddOrder} isDeadlinePassed={isDeadlinePassed} timeLeft={timeLeft} deadline={deadline} />;
   };
 
   return (
