@@ -1,0 +1,5 @@
+{
+  "name": "Class Drink Order System",
+  "description": "An online system for teachers to collect and manage drink orders from students for class events. It allows setting an order deadline and automatically generates a statistical summary.",
+  "requestFramePermissions": []
+}
