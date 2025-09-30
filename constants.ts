@@ -4,7 +4,7 @@ import type { MenuCategory, Topping } from './types';
 export const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyoWx7qGktBYc2IBvYQoKfLdRKyYDtoxK0xOcGENwJdD39GXpqRWXH_oW07jU97BM0N/exec';
 
 // IMPORTANT: Replace this with your actual Google Sheet URL for easy access from the admin dashboard
-export const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/YOUR_SHEET_ID/edit';
+export const GOOGLE_SHEET_URL = 'https://docs.google.com/spreadsheets/d/1v6uP-cIYZYCD3_68nD_HgnojfXL_R4hlK2gKsCAvdZw/edit';
 
 
 export const MENU_DATA: MenuCategory[] = [
